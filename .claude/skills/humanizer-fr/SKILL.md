@@ -2,10 +2,14 @@
 name: humanizer-fr
 description: |
   Réécrit un texte français qui sonne « IA » pour qu'il se lise comme écrit par une personne,
-  sans changer ce qu'il dit. À utiliser pour relire ou réécrire des articles de blog, pages,
-  e-mails ou descriptions : contrastes « ce n'est pas X, c'est Y », chutes dramatiques,
-  ouvertures mises en scène, triades, tirets cadratins, mots gonflés, langage commercial,
-  gras décoratif, méta-discours, restes de chatbot, chiffres sans source.
+  sans changer ce qu'il dit (faits, chiffres, liens). Utilise ce skill dès qu'on te demande de
+  rendre un texte plus humain, plus naturel, moins robotique ou plus conversationnel, d'enlever
+  le « style ChatGPT », de relire ou réécrire un article de blog, une page, une newsletter, un
+  post LinkedIn, un e-mail ou une description avant publication, ou quand tu rédiges toi-même un
+  texte destiné à être publié en français, même si le skill n'est pas nommé. Il traite les
+  contrastes « ce n'est pas X, c'est Y », les chutes dramatiques, les ouvertures mises en scène,
+  les triades, les tirets cadratins, les mots gonflés, le langage commercial, le gras décoratif,
+  le méta-discours, les restes de chatbot et les chiffres sans source.
 license: MIT
 metadata:
   version: "1.0.0"
