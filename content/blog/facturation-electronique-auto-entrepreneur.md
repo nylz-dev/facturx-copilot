@@ -5,9 +5,9 @@ category: Réglementation
 date: 2026-10-26
 ---
 
-**Oui, les auto-entrepreneurs (micro-entrepreneurs) sont concernés par la réforme de la facturation électronique, y compris en franchise en base de TVA.** Depuis le 1er septembre 2026, ils doivent être capables de **recevoir** des factures électroniques de leurs fournisseurs. À partir du **1er septembre 2027**, ils devront **émettre** leurs factures aux entreprises françaises dans un format électronique (Factur-X, UBL ou CII), via une plateforme agréée, et transmettre certaines données à l'administration (e-reporting).
+Oui, les auto-entrepreneurs (micro-entrepreneurs) sont concernés par la réforme de la facturation électronique, y compris en franchise en base de TVA. Depuis le 1er septembre 2026, ils doivent être capables de recevoir des factures électroniques de leurs fournisseurs. À partir du 1er septembre 2027, ils devront émettre leurs factures aux entreprises françaises dans un format électronique (Factur-X, UBL ou CII), via une plateforme agréée, et transmettre certaines données à l'administration (e-reporting).
 
-Ce guide détaille ce qui change concrètement, ce qui ne change pas, et comment s'y préparer sans logiciel coûteux.
+Vos règles de facturation, elles, changent peu, et vous pouvez vous préparer sans acheter de logiciel coûteux.
 
 ## En bref
 
@@ -22,42 +22,42 @@ Ce guide détaille ce qui change concrètement, ce qui ne change pas, et comment
 
 ## Pourquoi les micro-entrepreneurs sont concernés
 
-La réforme s'applique à toutes les entreprises **assujetties à la TVA** établies en France. Un micro-entrepreneur en franchise en base est assujetti à la TVA : il est simplement dispensé de la facturer (d'où la mention « TVA non applicable, art. 293 B du CGI »). Il entre donc dans le champ de la réforme, au même titre qu'une PME.
+La réforme s'applique à toutes les entreprises assujetties à la TVA établies en France. Or un micro-entrepreneur en franchise en base est bien assujetti à la TVA : il est seulement dispensé de la facturer, d'où la mention « TVA non applicable, art. 293 B du CGI ». Il entre donc dans le champ de la réforme, comme une PME.
 
-Seules certaines activités exonérées et les personnes non assujetties sortent du champ. En cas de doute sur votre situation, votre service des impôts des entreprises (SIE) ou votre expert-comptable peut confirmer.
+Seules certaines activités exonérées et les personnes non assujetties en sortent. Si vous avez un doute sur votre situation, votre service des impôts des entreprises (SIE) ou votre expert-comptable pourra vous le confirmer.
 
 ## Ce qui change, étape par étape
 
 ### Depuis le 1er septembre 2026 : la réception
 
-Vos fournisseurs (grandes entreprises et ETI d'abord, puis tous) peuvent vous envoyer leurs factures sous forme électronique. Vous devez :
+Vos fournisseurs (les grandes entreprises et ETI d'abord, puis tous les autres) peuvent vous envoyer leurs factures sous forme électronique. Il vous faut pour cela :
 
-1. **Avoir choisi une plateforme agréée** pour recevoir vos factures ;
-2. **Être inscrit dans l'annuaire** (c'est la plateforme qui s'en charge) pour que vos fournisseurs sachent où vous adresser vos factures.
+1. avoir choisi une plateforme agréée pour recevoir vos factures ;
+2. être inscrit dans l'annuaire, ce dont la plateforme se charge, pour que vos fournisseurs sachent où vous adresser leurs factures.
 
-Dans les faits, si vous achetez peu (abonnements logiciels, matériel), cela concerne quelques factures par mois.
+Si vous achetez peu (abonnements logiciels, matériel), cela ne représente que quelques factures par mois.
 
 ### À partir du 1er septembre 2027 : l'émission
 
-Chaque facture adressée à un **client professionnel établi en France** devra :
+Chaque facture adressée à un client professionnel établi en France devra :
 
-- être produite dans un **format structuré** : Factur-X, UBL ou CII ([différences entre les trois](/blog/factur-x-ubl-cii-differences)) ;
-- **transiter par votre plateforme agréée**, qui la transmet à celle de votre client ;
-- comporter les **[nouvelles mentions obligatoires](/blog/nouvelles-mentions-obligatoires-factures)** : SIREN du client, nature de l'opération (biens, services ou mixte), adresse de livraison si différente.
+- être produite dans un format structuré : Factur-X, UBL ou CII ([différences entre les trois](/blog/factur-x-ubl-cii-differences)) ;
+- transiter par votre plateforme agréée, qui la transmet à celle de votre client ;
+- comporter les [nouvelles mentions obligatoires](/blog/nouvelles-mentions-obligatoires-factures) : SIREN du client, nature de l'opération (biens, services ou mixte), adresse de livraison si elle est différente.
 
 ### L'e-reporting pour vos autres ventes
 
-Si vous vendez à des **particuliers** ou à des **clients étrangers**, ces factures ne passent pas par l'e-invoicing, mais leurs **données de vente** (montants, dates) doivent être transmises à l'administration via votre plateforme. C'est l'[e-reporting](/blog/e-reporting-definition-obligations). En franchise en base, la fréquence de transmission est allégée par rapport aux régimes réels.
+Quand vous vendez à des particuliers ou à des clients étrangers, vos factures ne passent pas par l'e-invoicing. Leurs données de vente (montants, dates) doivent tout de même être transmises à l'administration via votre plateforme : c'est l'[e-reporting](/blog/e-reporting-definition-obligations). En franchise en base, vous transmettez moins souvent que sous les régimes réels.
 
 ## Ce qui ne change pas
 
-- **Vos règles de facturation** : numérotation chronologique continue, mentions habituelles, mention d'exonération de TVA.
-- **Votre régime fiscal et social** : la réforme ne modifie ni la franchise de TVA, ni vos cotisations.
-- **Le droit d'envoyer aussi un PDF** à votre client pour information ; mais la facture « qui fait foi » sera la facture électronique transmise par la plateforme.
+Vos règles de facturation restent les mêmes : numérotation chronologique continue, mentions habituelles, mention d'exonération de TVA. La réforme ne touche pas non plus à votre régime fiscal et social, ni à la franchise de TVA, ni à vos cotisations.
+
+Vous gardez aussi le droit d'envoyer un PDF à votre client pour information. En revanche, la facture « qui fait foi » sera la facture électronique transmise par la plateforme.
 
 ## Combien ça coûte ?
 
-La réforme n'impose pas d'acheter un logiciel de comptabilité. Trois postes à prévoir :
+La réforme n'oblige pas à acheter un logiciel de comptabilité. Prévoyez trois postes :
 
 | Poste | Fourchette indicative | Commentaire |
 |---|---|---|
@@ -67,40 +67,39 @@ La réforme n'impose pas d'acheter un logiciel de comptabilité. Trois postes à
 
 ## Plan d'action en 5 étapes
 
-1. **Choisissez votre plateforme agréée** pour la réception (c'est obligatoire depuis septembre 2026). Critères : prix, formats acceptés, simplicité. Voir [comment choisir sa plateforme agréée](/blog/plateforme-agreee-pa-pdp-choisir).
-2. **Collectez le SIREN de vos clients professionnels** dès maintenant et ajoutez-le à vos factures.
-3. **Ajoutez la nature de l'opération** (« prestation de services », « vente de biens ») à votre modèle de facture.
-4. **Testez une facture au format Factur-X** : déposez une de vos factures PDF sur [FacturXPro](/#upload) (3 conversions gratuites par mois) pour vérifier que toutes les données sont lisibles et complètes.
-5. **Bloquez une date avant l'été 2027** pour basculer l'émission, plutôt que d'attendre le 1er septembre.
+1. Choisissez votre plateforme agréée pour la réception, puisque c'est obligatoire depuis septembre 2026. Regardez le prix, les formats acceptés et la simplicité d'utilisation (voir [comment choisir sa plateforme agréée](/blog/plateforme-agreee-pa-pdp-choisir)).
+2. Collectez dès maintenant le SIREN de vos clients professionnels et ajoutez-le à vos factures.
+3. Ajoutez la nature de l'opération (« prestation de services », « vente de biens ») à votre modèle de facture.
+4. Testez une facture au format Factur-X : déposez une de vos factures PDF sur [FacturXPro](/#upload) (3 conversions gratuites par mois) pour vérifier que toutes les données sont lisibles et complètes.
+5. Fixez-vous une date avant l'été 2027 pour basculer l'émission, plutôt que d'attendre le 1er septembre.
 
 ## Les erreurs fréquentes des micro-entrepreneurs
 
-- **Penser ne pas être concerné** parce qu'on est en franchise de TVA.
-- **Confondre format et transmission** : un fichier Factur-X envoyé par e-mail ne remplit pas l'obligation ; il doit passer par une plateforme agréée.
-- **Oublier les ventes aux particuliers** : elles relèvent de l'e-reporting.
-- **Attendre la dernière minute** : la collecte des SIREN clients et l'adaptation des modèles prennent du temps.
+La première est de se croire hors du champ parce qu'on est en franchise de TVA. Vient ensuite la confusion entre format et transmission : un fichier Factur-X envoyé par e-mail ne remplit pas l'obligation, il doit passer par une plateforme agréée.
+
+On oublie aussi souvent les ventes aux particuliers, qui relèvent de l'e-reporting. Enfin, mieux vaut ne pas attendre la dernière minute : la collecte des SIREN clients et l'adaptation des modèles prennent du temps.
 
 ## Questions fréquentes
 
 ### Un auto-entrepreneur en franchise de TVA doit-il émettre des factures électroniques ?
 
-Oui. Le micro-entrepreneur en franchise en base est assujetti à la TVA, même s'il ne la facture pas. Il devra émettre ses factures aux entreprises françaises au format électronique à partir du 1er septembre 2027, et doit pouvoir en recevoir depuis le 1er septembre 2026.
+Oui. Le micro-entrepreneur en franchise en base est assujetti à la TVA, même s'il ne la facture pas. Il devra émettre ses factures aux entreprises françaises au format électronique à partir du 1er septembre 2027, et il doit pouvoir en recevoir depuis le 1er septembre 2026.
 
 ### Un auto-entrepreneur qui ne travaille qu'avec des particuliers est-il concerné ?
 
-Il n'émet pas de factures électroniques à ses clients particuliers, mais il doit recevoir les factures électroniques de ses fournisseurs et transmettre les données de ses ventes via l'e-reporting.
+Il n'émet pas de factures électroniques à ses clients particuliers. Il doit en revanche recevoir les factures électroniques de ses fournisseurs et transmettre les données de ses ventes via l'e-reporting.
 
 ### Quelle plateforme choisir quand on est micro-entrepreneur ?
 
-Une plateforme agréée par l'administration, dont l'offre correspond à un faible volume de factures : regardez le prix par facture, l'acceptation des formats Factur-X ou PDF, et l'intégration avec votre outil de facturation.
+Une plateforme agréée par l'administration dont l'offre est pensée pour un faible volume de factures. Comparez le prix par facture, l'acceptation des formats Factur-X ou PDF et l'intégration avec votre outil de facturation.
 
 ### Peut-on continuer à faire ses factures sur Word ou Excel ?
 
-Oui pour la mise en forme, mais la facture devra être convertie dans un format structuré (comme Factur-X) et transmise via une plateforme agréée. Un convertisseur PDF vers Factur-X permet de garder ses habitudes.
+Oui pour la mise en forme, mais la facture devra être convertie dans un format structuré (comme Factur-X) et transmise via une plateforme agréée. Avec un convertisseur PDF vers Factur-X, vous gardez vos habitudes.
 
 ### Quelles sanctions pour un auto-entrepreneur qui n'émet pas de factures électroniques ?
 
-Une amende de 15 € par facture non conforme, plafonnée à 15 000 € par an, avec un droit à l'erreur pour un premier manquement régularisé. Détails dans notre article sur [les sanctions](/blog/sanctions-facturation-electronique).
+Une amende de 15 € par facture non conforme, plafonnée à 15 000 € par an, avec un droit à l'erreur pour un premier manquement régularisé. Le détail est dans notre article sur [les sanctions](/blog/sanctions-facturation-electronique).
 
 ## Sources
 
