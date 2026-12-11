@@ -1,6 +1,6 @@
 ---
 title: "Convertir une facture PDF en Factur-X : le guide pas à pas"
-description: "Comment transformer une facture PDF (native ou scannée) en Factur-X conforme EN 16931 en 30 secondes, sans changer de logiciel. Étapes, vérifications et erreurs à éviter."
+description: "Comment transformer une facture PDF (native ou scannée) en Factur-X conforme EN 16931 sans changer de logiciel. Étapes, vérifications et erreurs à éviter."
 category: Tutoriel
 date: 2026-10-15
 updated: 2026-12-11

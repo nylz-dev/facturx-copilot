@@ -52,7 +52,7 @@ Plus largement, vous suivez l'avancement de chaque facture sur votre plateforme 
 
 ## Les nouvelles mentions à vérifier à la réception
 
-Les mentions obligatoires prévues par le Code de commerce et le Code général des impôts restent les mêmes, mais quatre nouvelles mentions deviennent obligatoires à compter du 1er septembre 2026 : le SIREN du client, la catégorie de l'opération, l'option de paiement de la TVA sur les débits le cas échéant, et l'adresse de livraison des biens si elle diffère de l'adresse de facturation. À la réception, vérifiez notamment que votre SIREN est correct : la mention est nouvelle, et les erreurs sont donc possibles. Le détail est dans notre article sur les [nouvelles mentions obligatoires](/blog/nouvelles-mentions-obligatoires-factures).
+Les mentions obligatoires prévues par le Code de commerce et le Code général des impôts restent les mêmes, mais quatre nouvelles mentions s'ajoutent, au même rythme que l'obligation d'émission (dès le 1er septembre 2026 pour les grandes entreprises et les ETI, le 1er septembre 2027 pour les PME et les micro-entreprises) : le SIREN du client, la catégorie de l'opération, l'option de paiement de la TVA sur les débits le cas échéant, et l'adresse de livraison des biens si elle diffère de l'adresse de facturation. À la réception, vérifiez notamment que votre SIREN est correct : la mention est nouvelle, et les erreurs sont donc possibles. Le détail est dans notre article sur les [nouvelles mentions obligatoires](/blog/nouvelles-mentions-obligatoires-factures).
 
 ## Et pour émettre vos propres factures ?
 
