@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Politique RGPD — FacturXPro',
   description: 'Politique de confidentialité et protection des données personnelles de FacturXPro. Conformité RGPD totale.',
+  alternates: { canonical: '/rgpd' },
 };
 
 export default function RGPD() {

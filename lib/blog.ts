@@ -75,16 +75,29 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   return { data, body: match[2] };
 }
 
+export function stripMarkdown(s: string): string {
+  return s
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([\s\S]+?)\*\*/g, '$1')
+    .replace(/__([\s\S]+?)__/g, '$1')
+    .replace(/\*(\S(?:[^*\n]*?\S)?)\*/g, '$1')
+    .replace(/(?<![\p{L}\p{N}_])_(\S(?:[^_\n]*?\S)?)_(?![\p{L}\p{N}_])/gu, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // A "## Questions fréquentes" section made of "### question" + paragraph pairs
 // is also exposed as FAQPage structured data.
-function extractFaq(body: string): Faq[] {
-  const section = body.split(/^## Questions fréquentes\s*$/m)[1];
+export function extractFaq(body: string): Faq[] {
+  const section = body.split(/^## Questions fréquentes\s*$/m)[1]?.split(/^## /m)[0];
   if (!section) return [];
   const faq: Faq[] = [];
   for (const block of section.split(/^### /m).slice(1)) {
     const [q, ...rest] = block.split('\n');
-    const a = rest.join(' ').split(/^## /m)[0].replace(/\s+/g, ' ').trim();
-    if (q.trim() && a) faq.push({ q: q.trim(), a });
+    const question = stripMarkdown(q);
+    const a = stripMarkdown(rest.join('\n'));
+    if (question && a) faq.push({ q: question, a });
   }
   return faq;
 }

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Mentions légales — FacturXPro',
   description: 'Mentions légales de FacturXPro, service de conversion Factur-X pour les PME françaises.',
+  alternates: { canonical: '/mentions-legales' },
 };
 
 export default function MentionsLegales() {

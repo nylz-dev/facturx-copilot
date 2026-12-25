@@ -20,6 +20,10 @@ Faits clés :
 - [Sanctions de la facturation électronique](https://facturexpro.fr/blog/sanctions-facturation-electronique)
 - [Facturation électronique et auto-entrepreneur](https://facturexpro.fr/blog/facturation-electronique-auto-entrepreneur)
 - [E-reporting : définition et obligations](https://facturexpro.fr/blog/e-reporting-definition-obligations)
+- [Liste des plateformes agréées (PA) : où la trouver](https://facturexpro.fr/blog/liste-plateformes-agreees-pa-pdp)
+- [Recevoir et refuser une facture électronique : mode d'emploi](https://facturexpro.fr/blog/recevoir-refuser-facture-electronique)
+- [Facture électronique : quelles données vont au fisc ?](https://facturexpro.fr/blog/donnees-facture-transmises-administration)
+- [Facturer une entité publique : Chorus Pro et la réforme](https://facturexpro.fr/blog/facturer-entite-publique-chorus-pro)
 
 ## Pages
 
