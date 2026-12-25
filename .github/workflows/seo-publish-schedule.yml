@@ -1,0 +1,155 @@
+name: SEO scheduled blog publish
+
+on:
+  schedule:
+    # Mardi et vendredi à 07:30 UTC (08:30 CET / 09:30 CEST Europe/Paris)
+    - cron: '30 7 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_HOST: facturexpro.fr
+  SITE_URL: https://facturexpro.fr
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect articles scheduled for today (Europe/Paris)
+        id: detect
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Europe/Paris',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          }).formatToParts(new Date());
+          const get = (t) => parts.find((p) => p.type === t)?.value;
+          const today = `${get('year')}-${get('month')}-${get('day')}`;
+
+          const contentDir = path.join(process.cwd(), 'content', 'blog');
+          const slugs = [];
+          if (fs.existsSync(contentDir)) {
+            for (const file of fs.readdirSync(contentDir).sort()) {
+              if (!file.endsWith('.md')) continue;
+              const raw = fs.readFileSync(path.join(contentDir, file), 'utf8').replace(/\r\n/g, '\n');
+              const match = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+              if (!match) continue;
+              const dateLine = match[1].split('\n').find((l) => l.trim().startsWith('date:'));
+              if (!dateLine) continue;
+              const date = dateLine.slice(dateLine.indexOf(':') + 1).trim().replace(/^"(.*)"$/, '$1');
+              if (date === today) slugs.push(file.replace(/\.md$/, ''));
+            }
+          }
+
+          let indexNowKey = '';
+          const publicDir = path.join(process.cwd(), 'public');
+          if (fs.existsSync(publicDir)) {
+            for (const file of fs.readdirSync(publicDir)) {
+              const m = file.match(/^([0-9a-f]{32})\.txt$/i);
+              if (!m) continue;
+              const content = fs.readFileSync(path.join(publicDir, file), 'utf8').trim();
+              if (content === m[1]) {
+                indexNowKey = m[1];
+                break;
+              }
+            }
+          }
+
+          fs.writeFileSync('/tmp/today-slugs.txt', slugs.join('\n') + (slugs.length ? '\n' : ''));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `today=${today}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${slugs.length}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `indexnow_key=${indexNowKey}\n`);
+          console.log(`Europe/Paris date: ${today} | Scheduled articles: ${slugs.length}`);
+          for (const slug of slugs) console.log(` - ${slug}`);
+          EOF
+
+      - name: Trigger Vercel deploy hook
+        id: deploy
+        if: steps.detect.outputs.count != '0'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping redeploy."
+            echo "triggered=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          echo ""
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for first scheduled article to go live
+        if: steps.detect.outputs.count != '0' && steps.deploy.outputs.triggered == 'true'
+        run: |
+          FIRST_SLUG="$(head -n 1 /tmp/today-slugs.txt)"
+          TARGET_URL="${SITE_URL}/blog/${FIRST_SLUG}"
+          for i in $(seq 1 12); do
+            STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$TARGET_URL" || true)"
+            echo "Attempt ${i}: ${TARGET_URL} -> HTTP ${STATUS}"
+            if [ "$STATUS" = "200" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::${TARGET_URL} did not return HTTP 200 within 180s."
+
+      - name: Warm blog, sitemap and today's articles
+        if: steps.detect.outputs.count != '0'
+        run: |
+          for url in "${SITE_URL}/blog" "${SITE_URL}/sitemap.xml"; do
+            STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$url" || true)"
+            echo "Warm ${url} -> HTTP ${STATUS}"
+          done
+          while IFS= read -r slug; do
+            [ -z "$slug" ] && continue
+            url="${SITE_URL}/blog/${slug}"
+            STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$url" || true)"
+            echo "Warm ${url} -> HTTP ${STATUS}"
+          done < /tmp/today-slugs.txt
+
+      - name: Ping IndexNow
+        if: steps.detect.outputs.count != '0' && steps.detect.outputs.indexnow_key != ''
+        env:
+          INDEXNOW_KEY: ${{ steps.detect.outputs.indexnow_key }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const host = process.env.SITE_HOST;
+          const siteUrl = process.env.SITE_URL;
+          const key = process.env.INDEXNOW_KEY;
+          const slugs = fs.readFileSync('/tmp/today-slugs.txt', 'utf8')
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const urlList = [
+            `${siteUrl}/blog`,
+            ...slugs.map((slug) => `${siteUrl}/blog/${slug}`),
+          ];
+          fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({
+              host,
+              key,
+              keyLocation: `${siteUrl}/${key}.txt`,
+              urlList,
+            }),
+          }).then(async (res) => {
+            console.log(`IndexNow -> HTTP ${res.status} (${urlList.length} URLs)`);
+            if (!res.ok) {
+              console.log(`::warning::IndexNow responded with ${res.status}: ${await res.text()}`);
+            }
+          }).catch((err) => {
+            console.log(`::warning::IndexNow request failed: ${err.message}`);
+          });
+          EOF
