@@ -11,6 +11,31 @@ import { supabaseBlog } from '@/lib/supabase-blog';
 const SITE_ID = 'facturexpro';
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'blog');
 
+const PARIS_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Paris',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function getParisToday(now = new Date()): string {
+  const parts = PARIS_DATE_FORMATTER.formatToParts(now);
+  const year = parts.find((p) => p.type === 'year')?.value;
+  const month = parts.find((p) => p.type === 'month')?.value;
+  const day = parts.find((p) => p.type === 'day')?.value;
+  return `${year}-${month}-${day}`;
+}
+
+export function isPublishedDate(dateStr?: string): boolean {
+  if (process.env.BLOG_PREVIEW_FUTURE === '1') return true;
+  if (!dateStr) return false;
+  const trimmed = dateStr.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed <= getParisToday();
+  const parsed = Date.parse(trimmed);
+  if (Number.isNaN(parsed)) return false;
+  return parsed <= Date.now();
+}
+
 export interface Faq {
   q: string;
   a: string;
@@ -38,8 +63,9 @@ function enrich(rawHtml: string) {
 }
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) return { data: {}, body: raw };
+  const normalized = raw.replace(/\r\n/g, '\n');
+  const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) return { data: {}, body: normalized };
   const data: Record<string, string> = {};
   for (const line of match[1].split('\n')) {
     const i = line.indexOf(':');
@@ -49,16 +75,29 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   return { data, body: match[2] };
 }
 
+export function stripMarkdown(s: string): string {
+  return s
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([\s\S]+?)\*\*/g, '$1')
+    .replace(/__([\s\S]+?)__/g, '$1')
+    .replace(/\*(\S(?:[^*\n]*?\S)?)\*/g, '$1')
+    .replace(/(?<![\p{L}\p{N}_])_(\S(?:[^_\n]*?\S)?)_(?![\p{L}\p{N}_])/gu, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // A "## Questions fréquentes" section made of "### question" + paragraph pairs
 // is also exposed as FAQPage structured data.
-function extractFaq(body: string): Faq[] {
-  const section = body.split(/^## Questions fréquentes\s*$/m)[1];
+export function extractFaq(body: string): Faq[] {
+  const section = body.split(/^## Questions fréquentes\s*$/m)[1]?.split(/^## /m)[0];
   if (!section) return [];
   const faq: Faq[] = [];
   for (const block of section.split(/^### /m).slice(1)) {
     const [q, ...rest] = block.split('\n');
-    const a = rest.join(' ').split(/^## /m)[0].replace(/\s+/g, ' ').trim();
-    if (q.trim() && a) faq.push({ q: q.trim(), a });
+    const question = stripMarkdown(q);
+    const a = stripMarkdown(rest.join('\n'));
+    if (question && a) faq.push({ q: question, a });
   }
   return faq;
 }
@@ -70,44 +109,51 @@ function readLocalPosts(): Post[] {
     .filter((f) => f.endsWith('.md'))
     .map((file) => {
       const { data, body } = parseFrontmatter(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
-      return {
-        slug: file.replace(/\.md$/, ''),
-        title: data.title,
-        description: data.description,
-        category: data.category || 'Guide',
-        publishedAt: data.date,
-        updatedAt: data.updated || data.date,
-        ...enrich(marked.parse(body, { async: false }) as string),
-        faq: extractFaq(body),
-        cover: data.cover || undefined,
-      };
-    });
+      return { file, data, body };
+    })
+    .filter(({ data }) => isPublishedDate(data.date))
+    .map(({ file, data, body }) => ({
+      slug: file.replace(/\.md$/, ''),
+      title: data.title,
+      description: data.description,
+      category: data.category || 'Guide',
+      publishedAt: data.date,
+      updatedAt: data.updated || data.date,
+      ...enrich(marked.parse(body, { async: false }) as string),
+      faq: extractFaq(body),
+      cover: data.cover || undefined,
+    }));
 }
 
 async function readRemotePosts(): Promise<Post[]> {
   if (!supabaseBlog) return [];
   try {
+    let query = supabaseBlog
+      .from('articles')
+      .select('*')
+      .eq('site_id', SITE_ID)
+      .eq('status', 'published');
+    if (process.env.BLOG_PREVIEW_FUTURE !== '1') {
+      query = query.lte('published_at', new Date().toISOString());
+    }
     const { data, error } = await Promise.race([
-      supabaseBlog
-        .from('articles')
-        .select('*')
-        .eq('site_id', SITE_ID)
-        .eq('status', 'published')
-        .lte('published_at', new Date().toISOString()),
+      query,
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000)),
     ]);
     if (error || !data) return [];
-    return data.map((a: any) => ({
-      slug: a.slug,
-      title: a.title,
-      description: a.meta_description || a.excerpt || '',
-      category: a.category || 'Guide',
-      publishedAt: a.published_at || a.created_at,
-      updatedAt: a.updated_at || a.published_at || a.created_at,
-      ...enrich(/^\s*</.test(a.content) ? a.content : (marked.parse(a.content, { async: false }) as string)),
-      faq: [],
-      cover: a.cover_image || undefined,
-    }));
+    return data
+      .map((a: any) => ({
+        slug: a.slug,
+        title: a.title,
+        description: a.meta_description || a.excerpt || '',
+        category: a.category || 'Guide',
+        publishedAt: a.published_at || a.created_at,
+        updatedAt: a.updated_at || a.published_at || a.created_at,
+        ...enrich(/^\s*</.test(a.content) ? a.content : (marked.parse(a.content, { async: false }) as string)),
+        faq: [],
+        cover: a.cover_image || undefined,
+      }))
+      .filter((p) => isPublishedDate(p.publishedAt));
   } catch {
     return [];
   }

@@ -333,8 +333,8 @@ export default async function Home() {
             </div>
           </div>
           <div className="border-t border-slate-100 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
-            <p className="text-xs text-slate-400">© 2026 FacturXPro. Tous droits réservés.</p>
-            <p className="text-xs text-slate-400">Hébergé en France 🇫🇷 — Données non stockées — RGPD natif</p>
+            <p className="text-xs text-slate-400">© {new Date().getFullYear()} FacturXPro. Tous droits réservés.</p>
+            <p className="text-xs text-slate-400">Extraction IA en France (Mistral AI) — Fichiers non stockés — RGPD</p>
           </div>
         </div>
       </footer>
